@@ -14,6 +14,11 @@
 </head>
 
 <body>
+    <div id="loader">
+    <div class="loader-plane">✈</div>
+    <h3>ASEF Portfolio</h3>
+    <p>Loading...</p>
+    </div>
 
     <!-- Navigation Bar -->
     <header class="navbar">
@@ -25,13 +30,19 @@
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
             <a href="#social">Social</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
+
+        <div class="aviation-animation">
+            <span class="plane">✈</span>
+            <span class="cloud cloud-one">☁</span>
+            <span class="cloud cloud-two">☁</span>
+        </div>
 
         <div class="hero-content">
 
@@ -39,7 +50,10 @@
 
             <h1>Hello, I'm <span>Akshad Suryawanshi</span></h1>
 
-            <h2>ASEF Student | Aviation Enthusiast</h2>
+            <h2 class="typing-text">
+                <span id="typing"></span>
+            </h2>
+
 
             <p class="description">
                 I am studying Aeronautical Structure
@@ -63,7 +77,7 @@
     </section>
 
     <!-- About Section -->
-    <section class="section" id="about">
+    <section class="section reveal" id="about">
 
         <p class="section-lable">Get To Know Me</p>
 
@@ -76,7 +90,7 @@
     </section>
 
     <!-- Skills Section -->
-    <section class="section" id="skills">
+    <section class="section reveal" id="skills">
         <h2>My Skills</h2>
         <div class="skill-list">
             <div>Aircraft Tools</div>
@@ -87,7 +101,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <section id="projects" class="projects reveal">
         <p class="section-label">MY PRACTICAL WORK</p>
         <h2>Workshop Projects</h2>
         <p class="projects-intro">
@@ -119,7 +133,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="social" class="social">
+    <section id="social" class="social reveal">
         <p class="section-label">CONNECT WITH ME</p>
         <h2>My Social Profiles</h2>
 
@@ -137,7 +151,7 @@
     </section>
 
 
-    <section class="section" id="contact">
+    <section class="section reveal" id="contact">
         <p class="section-lable">GET IN TOUCH</p>
         <h2>Contact Me</h2>
 
@@ -157,5 +171,130 @@
         <p>© 2026 Akshad | ASEF Student Portfolio</p>
     </footer>
 
+    <script>
+        const words = [
+        "ASEF Student",
+        "Aviation Enthusiast",
+        "Aircraft Structure Learner"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeEffect() 
+        {
+            const typing = document.getElementById("typing");
+            const currentWord = words[wordIndex];
+
+            if (!deleting) 
+            {
+                typing.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentWord.length) 
+                {
+                    deleting = true;
+                    setTimeout(typeEffect, 1200);
+                 return;
+                }
+            } 
+            else {
+                typing.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) 
+                {
+                    deleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? 60 : 100);
+        }
+
+        typeEffect();
+    </script>
+
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+     });
+        }, {
+                threshold: 0.15
+            });
+
+            document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
+    </script>
+    <script>
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav a");
+
+        window.addEventListener("scroll", () => 
+        {
+            let current = "";
+
+            sections.forEach(section => 
+            {
+                const sectionTop = section.offsetTop;
+
+                if (window.scrollY >= sectionTop - 150) {
+                current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => 
+            {
+                link.classList.remove("active-link");
+
+                if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active-link");
+              }
+         });
+      });
+    </script>
+    <button id="backToTop" onclick="scrollToTop()">⬆</button>
+
+    <script>
+        const backToTopButton = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", () => 
+        {
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = "block";
+            } 
+            else {
+                backToTopButton.style.display = "none";
+            }
+        });
+
+        function scrollToTop() 
+        {
+            window.scrollTo(
+            {
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+    <script>
+        window.addEventListener("load", function()    
+        {
+            const loader = document.getElementById("loader");
+
+            loader.style.opacity = "0";
+            loader.style.transition = "opacity 0.6s ease";
+
+                setTimeout(function() {
+                loader.style.display = "none";
+            }, 600);
+        }   );
+    </script>
 </body>
 </html>
